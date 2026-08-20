@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍡 Bình Chọn Đồ Ăn Vặt</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" content="#ee749f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+        }
+        :root {
+            --pink: #ee749f; --pink-light: #fff0f6; --pink-dark: #d65887;
+            --green: #52c41a; --green-light: #f0fff4;
+            --red: #ff4d4f; --red-light: #fff1f0;
+            --yellow: #faad14; --yellow-light: #fffbe6;
+            --orange: #fa8c16; --orange-light: #fff7e6;
+            --blue: #597ef7; --blue-light: #f0f5ff;
+            --purple: #9254de; --purple-light: #f9f0ff;
+            --bg-gradient: linear-gradient(135deg, #fff0f6 0%, #f9f0ff 50%, #f0f5ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --text-dark: #333; --text-muted: #777;
+            --border: #f0e6f0;
+            --shadow-md: 0 6px 20px rgba(238, 116, 159, 0.12);
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 12px;
+            line-height: 1.6;
+        }
+        .container { max-width: 920px; margin: 0 auto; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(238, 116, 159, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        h1, h2, h3, h4 {
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+        h1 { font-size: 24px; text-align: center; }
+        h2 { font-size: 19px; }
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-size: 16px;
+            margin: 6px 0;
+            background: #fff;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input:focus, select:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 4px rgba(238, 116, 159, 0.15);
+        }
+        button {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+        button:active { transform: scale(0.97); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            color: white;
+        }
+        .btn-orange {
+            background: linear-gradient(135deg, #ffc53d 0%, var(--orange) 100%);
+            color: #5c3b00;
+        }
+        .btn-admin {
+            background: linear-gradient(135deg, #722ed1, #b37feb);
+            color: white;
+        }
+        .btn-green { background: linear-gradient(135deg, #73d13d, #52c41a); color: white; }
+        .btn-red { background: linear-gradient(135deg, #ff7875, #ff4d4f); color: white; }
+        .btn-blue { background: linear-gradient(135deg, #85a5ff, #597ef7); color: white; }
+        .btn-sm { width: auto; padding: 8px 12px; font-size: 14px; }
+        .flex { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .between { justify-content: space-between; }
+        .hidden { display: none !important; }
+        .tab {
+            display: flex;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            background: #f9f0ff;
+            padding: 4px;
+        }
+        .tab button {
+            border-radius: 10px;
+            margin: 0;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 12px;
+            padding: 10px 4px;
+        }
+        .tab button.active {
+            background: white;
+            color: var(--pink);
+            box-shadow: 0 2px 6px rgba(238, 116, 159, 0.15);
+        }
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 13px;
+            margin: 4px;
+            font-weight: 500;
+        }
+        .tag.yes { background: var(--green-light); color: var(--green); }
+        .tag.mod { background: var(--orange-light); color: #d46b08; }
+        .tag.badge { background: linear-gradient(135deg, #722ed1, #b37feb); color: white; }
+        .admin-note {
+            background: linear-gradient(135deg, #f9f0ff, #f0e6ff);
+            border-left: 4px solid #722ed1;
+            padding: 10px 14px;
+            border-radius: 0 12px 12px 0;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #531dab;
+        }
+        .mod-note {
+            background: linear-gradient(135deg, #fff7e6, #fff2cc);
+            border-left: 4px solid #fa8c16;
+            padding: 10px 14px;
+            border-radius: 0 12px 12px 0;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #ad4e00;
+        }
+        .info-note {
+            background: #e6f7ff;
+            border-left: 4px solid #1890ff;
+            padding: 10px 14px;
+            border-radius: 0 12px 12px 0;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #0050b3;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--pink), var(--purple), transparent);
+            margin: 16px 0;
+        }
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #222, #444);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 9999;
+            max-width: 90%;
+            text-align: center;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .progress {
+            height: 10px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress > div {
+            height: 100%;
+            background: linear-gradient(90deg, var(--pink), var(--purple));
+            width: 0;
+            transition: width 0.5s ease;
+            border-radius: 8px;
+        }
+        .link-box {
+            background: var(--blue-light);
+            padding: 12px;
+            border-radius: 12px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            color: var(--blue);
+            word-break: break-all;
+            margin-top: 8px;
+        }
+        .perm-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #fafafa;
+            border-radius: 10px;
+            margin: 6px 0;
+        }
+        .toggle {
+            width: 44px; height: 24px; background: #ccc;
+            border-radius: 24px; position: relative; cursor: pointer; transition: 0.3s;
+            flex-shrink: 0;
+        }
+        .toggle.on { background: linear-gradient(90deg,var(--pink),var(--purple)); }
+        .toggle::after {
+            content:''; position:absolute; width:20px; height:20px; background:white;
+            border-radius:50%; top:2px; left:2px; transition:0.3s;
+        }
+        .toggle.on::after { transform: translateX(20px); }
+        .input-group { position: relative; }
+        .toggle-pw { position: absolute; right: 14px; top: 16px; cursor: pointer; font-size: 18px; user-select: none; }
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .card { padding: 16px; border-radius: 16px; }
+            h1 { font-size: 20px; }
+            .tab button { font-size: 11px; padding: 8px 2px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginScreen" class="card">
+            <h1>🍡 Bình Chọn Đồ Ăn Vặt</h1>
+            <p style="text-align:center; font-size:14px;">👉 Chọn ĐÚNG tab tương ứng vai trò của bạn</p>
+
+            <div class="tab">
+                <button id="tabMember" class="active" onclick="switchTab('member')">👤 Người Tham Gia</button>
+                <button id="tabMod" onclick="switchTab('mod')">👔 Kiểm Duyệt</button>
+                <button id="tabAdmin" onclick="switchTab('admin')">🛡️ Quản Trị Viên</button>
+            </div>
+
+            <div id="formMember">
+                <input type="text" id="memberName" placeholder="✍️ Nhập họ và tên để tham gia" autocomplete="name">
+                <button class="btn-primary" onclick="memberLogin()">🚀 THAM GIA BÌNH CHỌN</button>
+            </div>
+
+            <div id="formMod" class="hidden">
+                <div class="mod-note">
+                    <strong>👔 Người Kiểm Duyệt</strong><br>
+                    Nhập tên đã được QTV bổ nhiệm → Đăng nhập với quyền kiểm duyệt.
+                </div>
+                <div class="info-note">💡 Tên phải TRÙNG KHỚP với tên trong danh sách Kiểm Duyệt!</div>
+                <input type="text" id="modName" placeholder="✍️ Nhập họ và tên Kiểm Duyệt">
+                <button class="btn-orange" onclick="modLogin()">👔 ĐĂNG NHẬP KIỂM DUYỆT</button>
+            </div>
+
+            <div id="formAdmin" class="hidden">
+                <h4 style="text-align:center;">🛡️ Đăng nhập Quản Trị Viên</h4>
+                <input type="text" id="adminUser" placeholder="Tài khoản quản trị">
+                <div class="input-group">
+                    <input type="password" id="adminPass" placeholder="🔑 Mật khẩu quản trị">
+                    <span class="toggle-pw" onclick="togglePassword('adminPass')">👁️</span>
+                </div>
+                <button class="btn-admin" onclick="adminLogin()">🛡️ ĐĂNG NHẬP TOÀN QUYỀN</button>
+                <p style="font-size:12px; text-align:center; margin-top:8px; color:#777;">Mặc định: Tài khoản <b>quantri</b> | MK <b>admin123456</b></p>
+            </div>
+        </div>
+
+        <div id="topBar" class="card hidden flex between">
+            <div>
+                <strong id="userNameTop" style="font-size:16px; color:var(--pink);"></strong>
+                <span id="roleBadge" class="tag hidden"></span>
+                <div style="font-size:12px; color:var(--text-muted);">Đổi tên còn lại: <span id="nameChangeCount">0</span> lượt</div>
+            </div>
+            <div class="flex">
+                <button class="btn-sm btn-blue" onclick="openProfile()">⚙️</button>
+                <button class="btn-sm btn-red" onclick="logout()">🚪</button>
+            </div>
+        </div>
+
+        <div id="profileSection" class="card hidden">
+            <h2>⚙️ Thông Tin Tài Khoản</h2>
+            <div class="info-note">Xem & chỉnh sửa thông tin cá nhân. QTV đổi được tài khoản & mật khẩu hệ thống.</div>
+            
+            <h3>✏️ Thông tin cá nhân</h3>
+            <label style="font-size:14px;">Tên hiển thị:</label>
+            <input type="text" id="profileName" placeholder="Nhập tên mới">
+            <button class="btn-primary" onclick="updateProfileName()">✅ Lưu Tên</button>
+            <p style="font-size:12px; color:var(--text-muted);">Còn lại: <span id="profileRenameLeft">0</span> lượt đổi tên</p>
+
+            <div id="adminPwSection" class="hidden">
+                <div class="divider"></div>
+                <h3>🔑 Đổi Tài Khoản & Mật Khẩu QTV</h3>
+                <div class="admin-note">✅ Mật khẩu mới lưu tự động & áp dụng cho lần đăng nhập sau</div>
+                <label style="font-size:14px;">Tài khoản QTV mới:</label>
+                <input type="text" id="newAdminUser" placeholder="VD: quantri2026">
+                <label style="font-size:14px;">Mật khẩu hiện tại:</label>
+                <div class="input-group">
+                    <input type="password" id="currentAdminPass" placeholder="Nhập mật khẩu hiện tại">
+                    <span class="toggle-pw" onclick="togglePassword('currentAdminPass')">👁️</span>
+                </div>
+                <label style="font-size:14px;">Mật khẩu mới (ít nhất 6 ký tự):</label>
+                <div class="input-group">
+                    <input type="password" id="newAdminPass" placeholder="Nhập mật khẩu mới">
+                    <span class="toggle-pw" onclick="togglePassword('newAdminPass')">👁️</span>
+                </div>
+                <label style="font-size:14px;">Nhập lại mật khẩu mới:</label>
+                <div class="input-group">
+                    <input type="password" id="newAdminPass2" placeholder="Nhập lại mật khẩu mới">
+                    <span class="toggle-pw" onclick="togglePassword('newAdminPass2')">👁️</span>
+                </div>
+                <button class="btn-admin" onclick="changeAdminPassword()">🔑 CẬP NHẬT TÀI KHOẢN & MẬT KHẨU</button>
+                <button class="btn-orange btn-sm" style="margin-top:8px;" onclick="resetAdminPasswordDefault()">↩️ Khôi phục về mặc định</button>
+            </div>
+        </div>
+
+        <div id="shareSection" class="card hidden">
+            <h3>🔗 Chia sẻ liên kết</h3>
+            <div class="link-box" id="shareLink"></div>
+            <button class="btn-blue" style="margin-top:10px;" onclick="copyLink()">📋 Sao chép liên kết</button>
+        </div>
+
+        <div id="snackSection" class="card hidden">
+            <h2>🍜 Danh Sách Món Ăn Vặt</h2>
+            <div class="admin-note hidden" id="adminSnackNote">🛡️ QTV: Thêm/Xóa món & quản lý Kiểm Duyệt</div>
+            <div class="mod-note hidden" id="modSnackNote">👔 Kiểm Duyệt: Thêm món ăn mới</div>
+            <div class="flex">
+                <input type="text" id="newSnackName" placeholder="Nhập tên món ăn..." style="flex:1;">
+                <button class="btn-green" style="width:auto;" id="btnAddSnack" onclick="addSnack()">➕ Thêm</button>
+            </div>
+            <div id="snackList"></div>
+        </div>
+
+        <div id="voteSection" class="card hidden">
+            <h2>🗳️ Bình Chọn Thích / Không Thích</h2>
+            <div id="voteList"></div>
+        </div>
+
+        <div id="resultSection" class="card hidden">
+            <h2>📊 Kết Quả Bình Chọn</h2>
+            <div id="allVotes"></div>
+        </div>
+
+        <div id="modSection" class="card hidden">
+            <h2>🛡️ Quản Lý Kiểm Duyệt & Quyền Hạn</h2>
+            <div class="admin-note">Bổ nhiệm/thu hồi quyền KĐ • Bật/Tắt chức năng</div>
+            <h3>1. Bổ nhiệm / Thu hồi</h3>
+            <select id="selectModMember"><option value="">-- Chọn thành viên --</option></select>
+            <div class="flex">
+                <button class="btn-orange" style="flex:1;" onclick="promoteToMod()">👔 Bổ nhiệm KĐ</button>
+                <button class="btn-red" style="flex:1;" onclick="demoteFromMod()">⬇️ Thu hồi quyền</button>
+            </div>
+            <div class="divider"></div>
+            <h3>2. Quyền hạn Kiểm Duyệt</h3>
+            <div class="perm-item"><span>➕ Thêm món ăn</span><div class="toggle on" id="perm_addSnack" onclick="togglePerm('addSnack')"></div></div>
+            <div class="perm-item"><span>🗑️ Xóa món ăn</span><div class="toggle" id="perm_deleteSnack" onclick="togglePerm('deleteSnack')"></div></div>
+            <div class="divider"></div>
+            <h3>3. Danh sách Kiểm Duyệt</h3>
+            <div id="modList"></div>
+        </div>
+
+        <div id="adminSection" class="card hidden">
+            <h2>🛡️ BẢNG ĐIỀU KHIỂN QUẢN TRỊ</h2>
+            <h3>📋 Danh sách thành viên</h3>
+            <div id="memberList"></div>
+            <div class="divider"></div>
+            <h3>🗑️ Quản lý dữ liệu</h3>
+            <div class="flex">
+                <button class="btn-red" style="flex:1;" onclick="clearAllVotes()">Xóa bình chọn</button>
+                <button class="btn-orange" style="flex:1;" onclick="resetAllData()">Reset hệ thống</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // ========== CẤU HÌNH & LƯU TÀI KHOẢN QTV ==========
+        const STORAGE_KEY_ADMIN = 'snackApp_admin_v2';
+        const STORAGE_KEY_DATA = 'snackApp_data_v2';
+        const DEFAULT_ADMIN = { username: "quantri", password: "admin123456" };
+
+        // === HÀM LƯU & ĐỌC TÀI KHOẢN QTV — ĐƯỢC SỬA LẠI ĐỂ LƯU CHẮC CHẮN ===
+        function loadAdminAccount() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_ADMIN);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.warn('Không đọc được tài khoản QTV, dùng mặc định', e);
+            }
+            return { ...DEFAULT_ADMIN };
+        }
+        function saveAdminAccount(acc) {
+            try {
+                localStorage.setItem(STORAGE_KEY_ADMIN, JSON.stringify(acc));
+                return true;
+            } catch (e) {
+                toast('⚠️ Trình duyệt không cho lưu! Hãy cho phép lưu dữ liệu trang web');
+                return false;
+            }
+        }
+
+        let ADMIN_ACCOUNT = loadAdminAccount();
+
+        const MAX_RENAME_MEMBER = 2, MAX_RENAME_MOD = 3, MAX_RENAME_ADMIN = 5;
+        const ROLES = { MEMBER:'member', MOD:'mod', ADMIN:'admin' };
+        const DEFAULT_MOD_PERMS = { addSnack:true, deleteSnack:false };
+
+        let state = {
+            currentUser: null, snacks:[], votes:{}, users:{},
+            modPerms:{...DEFAULT_MOD_PERMS}
+        };
+
+        // === HÀM LƯU & ĐỌC DỮ LIỆU HỆ THỐNG ===
+        function saveData() {
+            try {
+                const data = {
+                    snacks: state.snacks,
+                    votes: state.votes,
+                    users: state.users,
+                    modPerms: state.modPerms
+                };
+                localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(data));
+                return true;
+            } catch (e) {
+                toast('⚠️ Không thể lưu dữ liệu! Hãy cho phép trang web lưu dữ liệu');
+                return false;
+            }
+        }
+        function loadData() {
+            try {
+                const s = localStorage.getItem(STORAGE_KEY_DATA);
+                if (s) {
+                    const d = JSON.parse(s);
+                    state.snacks = d.snacks || [];
+                    state.votes = d.votes || {};
+                    state.users = d.users || {};
+                    state.modPerms = d.modPerms || { ...DEFAULT_MOD_PERMS };
+                }
+            } catch (e) {
+                console.warn('Không đọc được dữ liệu hệ thống', e);
+            }
+        }
+
+        // ========== TIỆN ÍCH ==========
+        function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+        function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2);}
+        function hasPermission(p){if(!state.currentUser)return false;if(state.currentUser.role===ROLES.ADMIN)return true;if(state.currentUser.role===ROLES.MOD)return state.modPerms[p];return false;}
+        function getShareLink(){return window.location.href.split('#')[0];}
+        function copyLink(){navigator.clipboard.writeText(getShareLink()).then(()=>toast('✅ Đã sao chép link! Mở trên mọi thiết bị nhé!'));}
+        function togglePassword(id){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';}
+
+        // ========== CHUYỂN TAB ==========
+        function switchTab(role){
+            ['tabMember','tabMod','tabAdmin'].forEach(id=>document.getElementById(id).classList.remove('active'));
+            ['formMember','formMod','formAdmin'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+            document.getElementById('tab'+role.charAt(0).toUpperCase()+role.slice(1)).classList.add('active');
+            document.getElementById('form'+role.charAt(0).toUpperCase()+role.slice(1)).classList.remove('hidden');
+        }
+
+        // ========== ĐĂNG NHẬP THÀNH VIÊN ==========
+        function memberLogin(){
+            const name=document.getElementById('memberName').value.trim();
+            if(!name)return toast('⚠️ Nhập họ và tên!');
+            loadData();
+            let userId,userData;
+            const exist=Object.entries(state.users).find(([k,u])=>u.name===name);
+            if(exist){
+                userId=exist[0];userData=exist[1];
+                if(userData.role===ROLES.ADMIN)return toast('⚠️ Đây là QTV → chọn tab QUẢN TRỊ VIÊN!');
+                if(userData.role===ROLES.MOD)return toast('⚠️ Bạn là KĐ → chọn tab KIỂM DUYỆT!');
+            }else{
+                userId=genId();
+                userData={name,renameCount:0,role:ROLES.MEMBER,maxRename:MAX_RENAME_MEMBER};
+                state.users[userId]=userData;
+            }
+            state.currentUser={id:userId,...userData};
+            saveData();enterApp();
+            toast('✅ Đăng nhập THÀNH VIÊN thành công!');
+        }
+
+        // ========== ĐĂNG NHẬP KIỂM DUYỆT ==========
+        function modLogin(){
+            const name=document.getElementById('modName').value.trim();
+            if(!name)return toast('⚠️ Nhập họ và tên!');
+            loadData();
+            const exist=Object.entries(state.users).find(([k,u])=>u.name===name);
+            if(!exist)return toast('❌ Tên chưa tồn tại! Đăng nhập tab NGƯỜI THAM GIA trước.');
+            if(exist[1].role===ROLES.ADMIN)return toast('⚠️ Đây là QTV → chọn tab QUẢN TRỊ VIÊN!');
+            if(exist[1].role!==ROLES.MOD)return toast('❌ Bạn chưa được bổ nhiệm KĐ! Đăng nhập tab NGƯỜI THAM GIA.');
+            state.currentUser={id:exist[0],...exist[1]};
+            saveData();enterApp();
+            toast('✅ Đăng nhập KIỂM DUYỆT thành công!');
+        }
+
+        // ========== ĐĂNG NHẬP QUẢN TRỊ VIÊN ==========
+        function adminLogin(){
+            const user=document.getElementById('adminUser').value.trim();
+            const pass=document.getElementById('adminPass').value;
+            if(!user||!pass)return toast('⚠️ Nhập tài khoản & mật khẩu!');
+            if(user!==ADMIN_ACCOUNT.username||pass!==ADMIN_ACCOUNT.password)return toast('❌ Sai tài khoản/mật khẩu!');
+            loadData();
+            let adminId=Object.entries(state.users).find(([k,u])=>u.role===ROLES.ADMIN)?.[0];
+            if(!adminId){
+                adminId=genId();
+                state.users[adminId]={name:'Quản Trị Viên',renameCount:0,role:ROLES.ADMIN,maxRename:MAX_RENAME_ADMIN};
+            }
+            state.currentUser={id:adminId,...state.users[adminId]};
+            saveData();enterApp();
+            toast('✅ Đăng nhập QTV thành công! Toàn quyền hệ thống');
+        }
+
+        // ========== TÀI KHOẢN & ĐỔI MẬT KHẨU QTV — ĐƯỢC SỬA LƯU CHẮC CHẮN ===
+        function openProfile(){
+            document.getElementById('profileSection').classList.toggle('hidden');
+            if(!document.getElementById('profileSection').classList.contains('hidden')){
+                document.getElementById('profileName').value=state.currentUser.name;
+                document.getElementById('profileRenameLeft').textContent=
+                    state.currentUser.maxRename - state.currentUser.renameCount;
+            }
+            document.getElementById('adminPwSection').classList.toggle('hidden', state.currentUser?.role!==ROLES.ADMIN);
+        }
+        function updateProfileName(){
+            const newName=document.getElementById('profileName').value.trim();
+            if(!newName)return toast('⚠️ Nhập tên mới!');
+            const left=state.currentUser.maxRename - state.currentUser.renameCount;
+            if(left<=0)return toast('❌ Hết lượt đổi tên!');
+            state.users[state.currentUser.id].name=newName;
+            state.users[state.currentUser.id].renameCount+=1;
+            state.currentUser.name=newName;
+            state.currentUser.renameCount+=1;
+            saveData();
+            document.getElementById('userNameTop').textContent=newName;
+            document.getElementById('nameChangeCount').textContent=
+                state.currentUser.maxRename - state.currentUser.renameCount;
+            document.getElementById('profileRenameLeft').textContent=
+                state.currentUser.maxRename - state.currentUser.renameCount;
+            toast('✅ Đổi tên thành công!');
+        }
+        function changeAdminPassword(){
+            const newUser=document.getElementById('newAdminUser').value.trim();
+            const curPass=document.getElementById('currentAdminPass').value;
+            const newPass=document.getElementById('newAdminPass').value;
+            const newPass2=document.getElementById('newAdminPass2').value;
+
+            // Kiểm tra mật khẩu hiện tại
+            if(curPass!==ADMIN_ACCOUNT.password)return toast('❌ Mật khẩu hiện tại không đúng!');
+            if(!newPass||newPass.length<6)return toast('⚠️ Mật khẩu mới ít nhất 6 ký tự!');
+            if(newPass!==newPass2)return toast('❌ Nhập lại mật khẩu không khớp!');
+
+            // Cập nhật thông tin mới
+            if(newUser)ADMIN_ACCOUNT.username=newUser;
+            ADMIN_ACCOUNT.password=newPass;
+
+            // === LƯU VÀO BỘ NHỚ TRÌNH DUYỆT ===
+            const ok = saveAdminAccount(ADMIN_ACCOUNT);
+            if(!ok) return toast('❌ Không lưu được! Hãy cho phép trang web lưu dữ liệu');
+
+            // Xóa form
+            document.getElementById('newAdminUser').value='';
+            document.getElementById('currentAdminPass').value='';
+            document.getElementById('newAdminPass').value='';
+            document.getElementById('newAdminPass2').value='';
+
+            toast('✅ Đã lưu! Tài khoản & mật khẩu mới sẽ dùng cho lần đăng nhập sau!');
+        }
+        function resetAdminPasswordDefault(){
+            if(!confirm('↩️ Khôi phục về mặc định?\nTài khoản: quantri\nMật khẩu: admin123456'))return;
+            ADMIN_ACCOUNT={...DEFAULT_ADMIN};
+            saveAdminAccount(ADMIN_ACCOUNT);
+            toast('✅ Đã khôi phục! Tài khoản: quantri | MK: admin123456');
+        }
+
+        // ========== QUẢN LÝ KĐ ==========
+        function promoteToMod(){
+            if(state.currentUser?.role!==ROLES.ADMIN)return toast('❌ Chỉ QTV!');
+            const uid=document.getElementById('selectModMember').value;
+            if(!uid)return toast('⚠️ Chọn thành viên!');
+            if(state.users[uid].role===ROLES.ADMIN)return toast('❌ Không đổi được QTV!');
+            if(state.users[uid].role===ROLES.MOD)return toast('⚠️ Đã là KĐ rồi!');
+            state.users[uid].role=ROLES.MOD;
+            state.users[uid].maxRename=MAX_RENAME_MOD;
+            saveData();toast('✅ Đã bổ nhiệm KĐ!');renderAll();
+        }
+        function demoteFromMod(){
+            if(state.currentUser?.role!==ROLES.ADMIN)return toast('❌ Chỉ QTV!');
+            const uid=document.getElementById('selectModMember').value;
+            if(!uid||state.users[uid].role!==ROLES.MOD)return toast('⚠️ Chọn KĐ cần thu hồi!');
+            state.users[uid].role=ROLES.MEMBER;
+            state.users[uid].maxRename=MAX_RENAME_MEMBER;
+            saveData();toast('✅ Đã thu hồi quyền!');renderAll();
+        }
+        function togglePerm(p){
+            if(state.currentUser?.role!==ROLES.ADMIN)return toast('❌ Chỉ QTV!');
+            state.modPerms[p]=!state.modPerms[p];
+            document.getElementById('perm_'+p).classList.toggle('on',state.modPerms[p]);
+            saveData();
+        }
+
+        // ========== VÀO HỆ THỐNG ==========
+        function enterApp(){
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('topBar').classList.remove('hidden');
+            document.getElementById('shareSection').classList.remove('hidden');
+            document.getElementById('snackSection').classList.remove('hidden');
+            document.getElementById('voteSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('modSection').classList.add('hidden');
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            document.getElementById('modSnackNote').classList.add('hidden');
+            document.getElementById('adminSnackNote').classList.add('hidden');
+
+            const badge=document.getElementById('roleBadge');
+            badge.classList.remove('hidden','tag','yes','tag.mod','tag.badge');
+            if(state.currentUser.role===ROLES.ADMIN){
+                badge.textContent='🛡️ QTV';badge.classList.add('tag','badge');
+                document.getElementById('modSection').classList.remove('hidden');
+                document.getElementById('adminSection').classList.remove('hidden');
+                document.getElementById('adminSnackNote').classList.remove('hidden');
+            }else if(state.currentUser.role===ROLES.MOD){
+                badge.textContent='👔 KĐ';badge.classList.add('tag','mod');
+                document.getElementById('modSnackNote').classList.remove('hidden');
+            }else{
+                badge.textContent='👤 TV';badge.classList.add('tag','yes');
+            }
+            document.getElementById('btnAddSnack').style.display=hasPermission('addSnack')?'':'none';
+            document.getElementById('userNameTop').textContent=state.currentUser.name;
+            document.getElementById('nameChangeCount').textContent=state.currentUser.maxRename-state.currentUser.renameCount;
+            document.getElementById('shareLink').textContent=getShareLink();
+            for(const k in state.modPerms){const el=document.getElementById('perm_'+k);if(el)el.classList.toggle('on',state.modPerms[k]);}
+            renderAll();
+        }
+        function logout(){if(confirm('Thoát tài khoản?')){state.currentUser=null;location.reload();}}
+
+        // ========== MÓN ĂN & BÌNH CHỌN ==========
+        function addSnack(){
+            if(!hasPermission('addSnack'))return toast('❌ Không có quyền!');
+            const n=document.getElementById('newSnackName').value.trim();
+            if(!n)return toast('⚠️ Nhập tên món!');
+            state.snacks.push({id:genId(),name:n,addedBy:state.currentUser.id});
+            saveData();document.getElementById('newSnackName').value='';renderAll();
+        }
+        function deleteSnack(sid){
+            if(!hasPermission('deleteSnack'))return toast('❌ Không có quyền!');
+            if(!confirm('🗑️ Xóa món này?'))return;
+            state.snacks=state.snacks.filter(s=>s.id!==sid);delete state.votes[sid];saveData();toast('✅ Đã xóa!');renderAll();
+        }
+        function vote(sid,liked){
+            if(!state.votes[sid])state.votes[sid]={};
+            state.votes[sid][state.currentUser.id]=liked;
+            saveData();renderAll();
+        }
+
+        // ========== QUẢN LÝ DỮ LIỆU QTV ==========
+        function clearAllVotes(){
+            if(state.currentUser?.role!==ROLES.ADMIN)return toast('❌ Chỉ QTV!');
+            if(!confirm('⚠️ XÓA TOÀN BỘ bình chọn?'))return;
+            state.votes={};saveData();toast('✅ Đã xóa!');renderAll();
+        }
+        function resetAllData(){
+            if(state.currentUser?.role!==ROLES.ADMIN)return toast('❌ Chỉ QTV!');
+            if(!confirm('⚠️⚠️ XÓA SẠCH TOÀN BỘ DỮ LIỆU?'))return;
+            const adm=Object.entries(state.users).find(([k,u])=>u.role===ROLES.ADMIN);
+            state={currentUser:adm?{id:adm[0],...adm[1]}:null,snacks:[],votes:{},users:adm?{[adm[0]]:adm[1]}:{},modPerms:{...DEFAULT_MOD_PERMS}};
+            saveData();toast('✅ Đã reset!');renderAll();
+        }
+
+        // ========== VẼ GIAO DIỆN ==========
+        function renderAll(){renderSnackList();renderVoteList();renderResults();renderSelects();}
+        function renderSnackList(){
+            const b=document.getElementById('snackList');
+            if(!state.snacks.length){b.innerHTML='<p style="text-align:center;color:#777;">Chưa có món ăn nào</p>';return;}
+            const adm=state.currentUser?.role===ROLES.ADMIN||hasPermission('deleteSnack');
+            b.innerHTML=state.snacks.map(s=>`<div class="card" style="margin:6px 0;padding:12px;"><strong>🍽️ ${s.name}</strong>${adm?`<button class="btn-red btn-sm" style="float:right;width:auto;" onclick="deleteSnack('${s.id}')">🗑️ Xóa</button>`:''}</div>`).join('');
+        }
+        function renderVoteList(){
+            const b=document.getElementById('voteList');
+            if(!state.snacks.length){b.innerHTML='<p style="text-align:center;color:#777;">Chưa có món để bình chọn</p>';return;}
+            b.innerHTML=state.snacks.map(s=>{
+                const mv=state.votes[s.id]?.[state.currentUser.id];
+                return `<div class="card" style="margin:6px 0;padding:12px;"><strong>${s.name}</strong><div class="flex" style="margin-top:8px;"><button onclick="vote('${s.id}',true)" style="flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;${mv===true?'background:linear-gradient(135deg,#73d13d,#52c41a);color:white;':'background:#f0fff4;color:#52c41a;border:2px solid #b7eb8f;'}">👍 Thích</button><button onclick="vote('${s.id}',false)" style="flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;${mv===false?'background:linear-gradient(135deg,#ff7875,#ff4d4f);color:white;':'background:#fff1f0;color:#ff4d4f;border:2px solid #ffccc7;'}">👎 Không thích</button></div></div>`;
+            }).join('');
+        }
+        function renderResults(){
+            const b=document.getElementById('allVotes');
+            if(!state.snacks.length){b.innerHTML='<p style="text-align:center;color:#777;">Chưa có dữ liệu</p>';return;}
+            b.innerHTML=state.snacks.map(s=>{
+                const v=state.votes[s.id]||{};let yes=0,no=0;
+                Object.values(v).forEach(x=>x?yes++:no++);
+                const tot=yes+no,pct=tot>0?Math.round((yes/tot)*100):0;
+                return `<div class="card" style="margin:6px 0;padding:12px;"><strong>${s.name}</strong><div class="progress"><div style="width:${pct}%"></div></div><div style="margin-top:6px;"><span class="tag yes">👍 ${yes} người (${pct}%)</span><span class="tag" style="background:#fff1f0;color:#ff4d4f;">👎 ${no} người</span></div></div>`;
+            }).join('');
+        }
+        function renderSelects(){
+            const opts=Object.entries(state.users).filter(([k,u])=>u.role===ROLES.MEMBER).map(([k,u])=>`<option value="${k}">${u.name}</option>`).join('');
+            document.getElementById('selectModMember').innerHTML='<option value="">-- Chọn thành viên --</option>'+opts;
+            const modList=Object.entries(state.users).filter(([k,u])=>u.role===ROLES.MOD);
+            document.getElementById('modList').innerHTML=modList.length?modList.map(([k,u])=>`<div class="card" style="margin:4px 0;padding:10px;">👔 ${u.name}</div>`).join(''):'<p style="color:#777;">Chưa có KĐ nào</p>';
+        }
+        window.onload=()=>{
+            // === TẢI LẠI TÀI KHOẢN QTV KHI TRANG MỞ ===
+            ADMIN_ACCOUNT = loadAdminAccount();
+            loadData();
+            document.getElementById('shareLink').textContent=getShareLink();
+        };
+    </script>
+</body>
+</html>
